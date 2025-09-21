@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kỷ niệm 2 tháng yêu nhau</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: 'Segoe UI', Roboto, Arial;
+      overflow: hidden;
+      position: relative;
+    }
+    .bg, .bg-next {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      filter: blur(3px) brightness(0.7); /* mờ và tối nền */
+      transition: opacity 2s ease-in-out; /* hiệu ứng chuyển cảnh */
+    }
+    .bg-next { opacity: 0; }
+    .overlay {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.65);
+      width: 92%; max-width: 480px; padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+    h1 {margin: 0; font-size: 24px; color: #ff4d6d}
+    p.lead {margin: 10px 0; font-size: 16px}
+    .heart {
+      margin: 16px auto; width: 90px; height: 90px; animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+      100%{transform:scale(1)}
+    }
+    .message {margin-top: 16px; font-size: 16px; line-height: 1.5;}
+    .signature {margin-top: 20px; font-size: 14px; font-style: italic; color: #4a2630}
+  </style>
+</head>
+<body>
+  <!-- 2 lớp nền -->
+  <div class="bg"></div>
+  <div class="bg-next"></div>
+
+  <div class="overlay">
+    <h1>💖 Kỷ niệm 2 tháng 💖</h1>
+    <p class="lead">Anh dành tặng riêng cho Thùy...</p>
+
+    <div class="heart">
+      <svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+        <path fill="url(#g)" d="M23.6 0c-2.9 0-5.4 1.6-6.6 4C15.8 1.6 13.3 0 10.4 0 4.6 0 0 4.6 0 10.4 0 18.2 10 23.3 16 29.6c6-6.3 16-11.4 16-19.2C32 4.6 27.4 0 21.6 0z"/>
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff758c" />
+            <stop offset="1" stop-color="#ff7eb3" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="message">
+      Em iuu à, đã 2 tháng trôi qua kể từ khi mình bên nhau. <br>
+      Anh cảm thấy thật hạnh phúc vì có em trong cuộc đời này. <br>
+      Cảm ơn em vì những nụ cười, những quan tâm dịu dàng. <br>
+      Anh mong rằng chúng ta sẽ còn nhiều tháng, nhiều năm thật đẹp bên nhau. 💕
+    </div>
+
+    <div class="signature">— Người yêu em 💌</div>
+  </div>
+
+  <script>
+    const images = [
+      'anh1.jpg','anh2.jpg','anh3.jpg','anh4.jpg','anh5.jpg','anh6.jpg','anh7.jpg'
+    ];
+    let index = 0;
+
+    const bg = document.querySelector('.bg');
+    const bgNext = document.querySelector('.bg-next');
+
+    function changeBackground() {
+      bgNext.style.backgroundImage = `url('${images[index]}')`;
+      bgNext.style.opacity = 1;
+
+      setTimeout(() => {
+        bg.style.backgroundImage = `url('${images[index]}')`;
+        bgNext.style.opacity = 0;
+      }, 2000);
+
+      index = (index + 1) % images.length;
+    }
+
+    changeBackground();
+    setInterval(changeBackground, 6000);
+  </script>
+</body>
+</html>
